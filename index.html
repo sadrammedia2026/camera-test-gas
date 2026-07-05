@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Camera Test GitHub</title>
+
+<style>
+body{
+    font-family:Arial,sans-serif;
+    text-align:center;
+    padding:30px;
+    background:#f5f5f5;
+}
+
+video{
+    width:420px;
+    max-width:95%;
+    height:320px;
+    background:#000;
+    border-radius:10px;
+    object-fit:cover;
+}
+
+button{
+    margin-top:20px;
+    padding:12px 25px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+pre{
+    margin-top:20px;
+    text-align:left;
+    background:#fff;
+    border:1px solid #ddd;
+    padding:15px;
+    white-space:pre-wrap;
+}
+</style>
+
+</head>
+
+<body>
+
+<h2>Camera Test - GitHub Pages</h2>
+
+<video
+id="video"
+autoplay
+playsinline
+muted>
+</video>
+
+<br>
+
+<button id="btnCamera">
+Aktifkan Kamera
+</button>
+
+<pre id="log"></pre>
+
+<script>
+
+const log=(msg)=>{
+    console.log(msg);
+    document.getElementById("log").textContent+=msg+"\n";
+};
+
+document.getElementById("btnCamera").onclick=async()=>{
+
+    try{
+
+        log("URL : "+location.href);
+        log("TOP : "+(window.top===window));
+        log("MEDIA : "+!!navigator.mediaDevices);
+        log("getUserMedia : "+!!navigator.mediaDevices.getUserMedia);
+        log("Secure Context : "+window.isSecureContext);
+
+        const stream=await navigator.mediaDevices.getUserMedia({
+
+            video:{
+                facingMode:"user"
+            },
+
+            audio:false
+
+        });
+
+        log("STREAM BERHASIL");
+
+        const video=document.getElementById("video");
+
+        video.srcObject=stream;
+
+        await video.play();
+
+        log("VIDEO PLAY BERHASIL");
+
+        log("Resolusi : "+video.videoWidth+" x "+video.videoHeight);
+
+    }
+    catch(err){
+
+        log("===== ERROR =====");
+        log("Name : "+err.name);
+        log("Message : "+err.message);
+
+        console.error(err);
+
+    }
+
+};
+
+</script>
+
+</body>
+</html>
